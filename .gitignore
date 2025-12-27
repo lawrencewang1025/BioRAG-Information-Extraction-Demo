@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenv
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Outputs / artifacts
+artifacts/
+reports/
+outputs/
+runs/
+tmp/
+
+# HuggingFace / datasets cache
+.cache/
+**/.cache/
+# large artifacts / models
+artifacts/hf_models/
+artifacts/**/pytorch_model.bin
+
+# common ML outputs
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.zip
+*.tar
+*.gz
+
+# env / cache
+.venv/
+__pycache__/
+.cache/
+wandb/
+runs/
+outputs/
+checkpoints/
+
+# ignore local model artifacts
+artifacts/hf_models/

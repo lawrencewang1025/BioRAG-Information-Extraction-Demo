@@ -1,0 +1,20 @@
+dataset:
+  name: bigbio/bc5cdr
+  config: bc5cdr_bigbio_kb
+  cache_dir: data/cache
+  trust_remote_code: false
+  tokens_field: tokens
+  tags_field: tags
+  id2label:
+    - O
+    - B-Chemical
+    - B-Disease
+    - I-Disease
+    - I-Chemical
+retrieval:
+  top_k: 5
+  max_train: null
+  max_test: 50
+extraction:
+  case_sensitive: false
+  min_entity_len: 3

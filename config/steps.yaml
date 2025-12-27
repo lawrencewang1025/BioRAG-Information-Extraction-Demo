@@ -1,0 +1,74 @@
+pipeline:
+  retrieval:
+    enabled: true
+    top_k: 10
+  candidates:
+    enabled: true
+    max_candidates_disease: 200
+    max_candidates_chemical: 200
+    strategy: union_global
+    global_min_freq: 1
+  extraction:
+    enabled: true
+    mode: rag_dict
+    ner:
+      model_id: artifacts/hf_models/tner_roberta_large_bc5cdr
+      aggregation_strategy: simple
+      score_threshold: 0.5
+      device: -1
+      weights_only: false
+  evaluation:
+    enabled: true
+    scoring_mode: set_level
+    relations:
+      enabled: true
+  batch_eval:
+    enabled: true
+    max_test: 50
+    sample_strategy: first_n
+    random_seed: 42
+  report:
+    enabled: true
+    out_dir: artifacts/reports
+    formats:
+      - jsonl
+      - csv
+  trace:
+    enabled: true
+    evidence_window: 40
+    max_sources: 3
+    max_entities: 20
+  relations:
+    enabled: true
+    type: CID
+    max_relations: 50
+    evidence_window: 120
+    max_evidence_len: 240
+    max_sentence_gap: 0
+    max_char_distance: 400
+    deny_enumeration_sent: true
+    evidence_strategy: min_window
+    evidence_rag:
+      enabled: true
+      mode: sentence
+      top_n: 3
+      window_size: 240
+      stride: 120
+      max_evidence_len: 240
+ui_steps_docs:
+  - id: download_dataset
+    title: Download dataset
+    description: Fetch the classic BC5CDR corpus via Hugging Face datasets.
+    command: python3 scripts/prepare_data.py
+  - id: build_index
+    title: Build retrieval index
+    description: Build a TF-IDF index over training texts for retrieval.
+    command: python3 scripts/build_index.py
+  - id: run_eval
+    title: Run evaluation
+    description: Run retrieval-augmented extraction on test samples and report metrics.
+    command: python3 scripts/run_eval.py --max-test 50
+  - id: launch_ui
+    title: Launch Gradio UI
+    description: Start the RAG demo UI and inspect the test process.
+    command: python3 src/app.py
